@@ -33,7 +33,13 @@ export interface FroalaViewProps {
   value?: string | null;
 }
 
-export declare const Froala: DefineComponent<FroalaProps>;
+/** Methods on the component instance, e.g. through a template ref. */
+export interface FroalaMethods {
+  /** The editor instance, or null before it is created or after it is destroyed. */
+  getEditor(): FroalaEditor | null;
+}
+
+export declare const Froala: DefineComponent<FroalaProps, {}, {}, {}, FroalaMethods>;
 export declare const FroalaView: DefineComponent<FroalaViewProps>;
 
 /** app.use(VueFroala) registers Froala and FroalaView globally. */
