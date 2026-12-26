@@ -63,13 +63,14 @@ jobs:
      
 
       - name: Prepare release notes
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          PR_BODY="${{ github.event.pull_request.body }}"
- 
           CLEAN_NOTES=$(echo "$PR_BODY" | sed \
             -e '/^release:\s*/Id' \
             -e '/^## Release Notes.*$/Id')
- 
+
           echo "RELEASE_NOTES<<EOF" >> $GITHUB_ENV
           echo "$CLEAN_NOTES" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
